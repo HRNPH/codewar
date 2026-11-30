@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚔️ Code War — Program Your Catapult</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="logo">⚔️ CODE<em>WAR</em></div>
+
+    <div class="hud-item" id="windBox" title="Wind changes every turn!">🌬️ <span id="windText">calm</span></div>
+
+    <div class="hp-box p1">
+      <span class="hp-name">P1</span>
+      <div class="hp-track"><div class="hp-fill" id="hp1fill"></div></div>
+      <span class="hp-num" id="hp1num">100</span>
+    </div>
+    <div class="hp-box p2">
+      <span class="hp-name">P2</span>
+      <div class="hp-track"><div class="hp-fill" id="hp2fill"></div></div>
+      <span class="hp-num" id="hp2num">100</span>
+    </div>
+
+    <label class="level-box">📘 Level
+      <select id="levelSelect">
+        <option value="1">1 · Aim &amp; Fire</option>
+        <option value="2">2 · Loops</option>
+        <option value="3">3 · Variables</option>
+        <option value="4">4 · Conditions</option>
+      </select>
+    </label>
+    <button id="newGameBtn" class="ghost" title="Start a fresh battle">↻ New Game</button>
+  </header>
+
+  <main>
+    <section id="editorPane">
+      <div id="toolbar">
+        <button id="runBtn" class="primary">▶ RUN</button>
+        <button id="skipBtn" title="End your turn without firing">⏭ Skip</button>
+        <button id="exampleBtn" title="Load an example program for this level">💡 Example</button>
+        <button id="clearBtn" title="Remove all blocks">🗑 Clear</button>
+        <span id="turnBadge">…</span>
+      </div>
+      <div id="blocklyWrap"><div id="blocklyHost"></div><div id="wsHint">🧱<br>Drag blocks here<br><small>aim → power → fire!</small></div></div>
+      <div id="logHead">📋 Program output</div>
+      <div id="log"></div>
+    </section>
+
+    <section id="gamePane">
+      <canvas id="game"></canvas>
+    </section>
+  </main>
+
+  <div id="overlay" class="hidden">
+    <div id="overlayCard"></div>
+  </div>
+</div>
+
+<script src="vendor/blockly_compressed.js"></script>
+<script src="vendor/msg_en.js"></script>
+<script src="vendor/blocks_compressed.js"></script>
+<script src="vendor/javascript_compressed.js"></script>
+<script src="blocks.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
